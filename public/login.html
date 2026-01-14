@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Daudstore</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-page">
+    <nav>
+      <div class="logo-box" onclick="window.location.href='index.html'">
+        <span class="logo-icon">D</span>
+        <strong style="margin-left: 5px">daudstore.com</strong>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="testi.html">Testimoni</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Daftar</a>
+      </div>
+    </nav>
+
+    <div class="auth-wrapper">
+      <div class="card auth-card">
+        <div class="card-content">
+          <h2
+            style="
+              text-align: center;
+              color: var(--blue-main);
+              margin-bottom: 5px;
+            "
+          >
+            Login
+          </h2>
+          <p
+            style="
+              text-align: center;
+              font-size: 14px;
+              color: var(--text-gray);
+              margin-bottom: 25px;
+            "
+          >
+            Masuk ke akun Daudstore kamu
+          </p>
+
+          <form id="form-login">
+            <label style="font-size: 13px; font-weight: 600">Username</label>
+            <input
+              type="text"
+              id="log-user"
+              class="input-field"
+              placeholder="Masukkan username"
+              required
+            />
+
+            <label
+              style="
+                font-size: 13px;
+                font-weight: 600;
+                margin-top: 10px;
+                display: block;
+              "
+              >Password</label
+            >
+            <input
+              type="password"
+              id="log-pass"
+              class="input-field"
+              placeholder="Masukkan password"
+              required
+            />
+
+            <button
+              type="submit"
+              class="btn-pesan"
+              style="
+                width: 100%;
+                margin-top: 15px;
+                padding: 12px;
+                justify-content: center;
+              "
+            >
+              Masuk Sekarang
+            </button>
+          </form>
+
+          <div
+            style="
+              margin-top: 20px;
+              text-align: center;
+              border-top: 1px solid #eee;
+              padding-top: 15px;
+            "
+          >
+            <p style="font-size: 13px; margin-bottom: 8px">
+              Lupa password?
+              <a
+                href="#"
+                onclick="lupaPasswordWA()"
+                style="color: #dc2626; font-weight: bold; text-decoration: none"
+              >
+                Reset via WhatsApp
+              </a>
+            </p>
+            <p style="font-size: 13px">
+              Belum punya akun?
+              <a
+                href="register.html"
+                style="
+                  color: var(--blue-main);
+                  font-weight: bold;
+                  text-decoration: none;
+                "
+              >
+                Daftar di sini
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      function lupaPasswordWA() {
+        // Meminta input dari user secara sederhana
+        const username = prompt("Masukkan Username Anda:");
+        if (!username) return;
+
+        const jawaban = prompt(
+          "Apa Jawaban Keamanan Anda? \n(Contoh: Nama kucing, Kota lahir, dsb)"
+        );
+        if (!jawaban) return;
+
+        // Nomor WA
+        const nomorWA = "491781679424";
+
+        // Menyusun pesan otomatis
+        const pesan =
+          `Halo Admin Daudstore, saya lupa password akun saya.%0A%0A` +
+          `*Username:* ${username}%0A` +
+          `*Jawaban Keamanan:* ${jawaban}%0A%0A` +
+          `Mohon bantuannya untuk melakukan reset password.`;
+
+        // Membuka tab baru ke WhatsApp
+        window.open(`https://wa.me/${nomorWA}?text=${pesan}`, "_blank");
+      }
+    </script>
+  </body>
+</html>

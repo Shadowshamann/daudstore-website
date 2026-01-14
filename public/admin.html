@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Daudstore</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .btn-sold {
+        background: #ffa500;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+      .btn-hapus {
+        background: #ff4d4d;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+        margin-left: 5px;
+      }
+      .status-sold {
+        color: red;
+        font-weight: bold;
+      }
+      .status-tersedia {
+        color: green;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo-box">
+        <span class="logo-icon">D</span><strong>Admin Dashboard</strong>
+      </div>
+      <div class="nav-links"><a href="index.html">Lihat Toko</a></div>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <div class="card-content">
+          <h2>Tambah Produk Baru</h2>
+          <form id="form-tambah-produk">
+            <input
+              type="text"
+              id="p-name"
+              class="input-field"
+              placeholder="Nama Produk"
+              required
+            />
+            <select id="p-category" class="input-field">
+              <option value="Senjata">Senjata</option>
+              <option value="Armor">Armor</option>
+              <option value="Material">Material</option>
+              <option value="Jasa">Jasa</option>
+            </select>
+            <input
+              type="number"
+              id="p-price"
+              class="input-field"
+              placeholder="Harga"
+              required
+            />
+            <input type="file" id="p-image" class="input-field" />
+            <textarea
+              id="p-desc"
+              class="input-field"
+              placeholder="Deskripsi Singkat"
+            ></textarea>
+            <button type="submit" class="btn-pesan">Simpan Produk</button>
+          </form>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 40px">Kelola Stok Produk</h2>
+      <div class="card" style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Produk</th>
+              <th>Harga</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-product-list"></tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top: 40px">Daftar Pesanan Masuk</h2>
+      <div class="card" style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Produk</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-order-list"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        loadAdminOrders();
+        loadAdminProducts();
+      });
+
+      // 1. FUNGSI TAMBAH PRODUK
+      document
+        .getElementById("form-tambah-produk")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const formData = new FormData();
+          formData.append("name", document.getElementById("p-name").value);
+          formData.append(
+            "category",
+            document.getElementById("p-category").value
+          );
+          formData.append("price", document.getElementById("p-price").value);
+          formData.append(
+            "description",
+            document.getElementById("p-desc").value
+          );
+          formData.append("image", document.getElementById("p-image").files[0]);
+
+          const res = await fetch("/api/admin/products", {
+            method: "POST",
+            body: formData,
+          });
+          const data = await res.json();
+          alert(data.message);
+          location.reload();
+        });
+
+      // 2. FUNGSI LOAD DAFTAR PRODUK (UNTUK HAPUS/SOLD)
+      async function loadAdminProducts() {
+        const res = await fetch("/api/products");
+        const products = await res.json();
+        const list = document.getElementById("admin-product-list");
+        list.innerHTML = products
+          .map(
+            (p) => `
+          <tr>
+            <td>${p.name}</td>
+            <td>Rp ${p.price.toLocaleString()}</td>
+            <td><span class="status-${
+              p.status
+            }">${p.status.toUpperCase()}</span></td>
+            <td>
+              ${
+                p.status !== "sold"
+                  ? `<button class="btn-sold" onclick="setSold(${p.id})">Set Sold</button>`
+                  : ""
+              }
+              <button class="btn-hapus" onclick="hapusProduk(${
+                p.id
+              })">Hapus</button>
+            </td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+
+      // 3. FUNGSI SET SOLD OUT
+      async function setSold(id) {
+        if (confirm("Tandai produk ini sebagai Sold Out?")) {
+          const res = await fetch(`/api/admin/products/sold/${id}`, {
+            method: "POST",
+          });
+          const data = await res.json();
+          alert(data.message);
+          loadAdminProducts(); // Refresh tabel saja
+        }
+      }
+
+      // 4. FUNGSI HAPUS PRODUK
+      async function hapusProduk(id) {
+        if (confirm("Yakin ingin menghapus produk ini secara permanen?")) {
+          const res = await fetch(`/api/admin/products/${id}`, {
+            method: "DELETE",
+          });
+          const data = await res.json();
+          alert(data.message);
+          loadAdminProducts(); // Refresh tabel saja
+        }
+      }
+
+      // 5. FUNGSI LOAD PESANAN
+      async function loadAdminOrders() {
+        const res = await fetch("/api/admin/orders");
+        const orders = await res.json();
+        const list = document.getElementById("admin-order-list");
+        list.innerHTML = orders
+          .map(
+            (o) => `
+          <tr>
+            <td>${o.username}</td>
+            <td>${o.product_name}</td>
+            <td>${o.date}</td>
+            <td><span class="badge">${o.status}</span></td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+    </script>
+  </body>
+</html>

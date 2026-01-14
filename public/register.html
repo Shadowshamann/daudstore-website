@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Akun - Daudstore</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-page">
+    <nav>
+      <div class="logo-box" onclick="window.location.href='index.html'">
+        <span class="logo-icon">D</span>
+        <strong style="margin-left: 5px">daudstore.com</strong>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="testi.html">Testimoni</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Daftar</a>
+      </div>
+    </nav>
+
+    <div class="auth-wrapper">
+      <div class="card auth-card">
+        <div class="card-content">
+          <h2 style="text-align: center; color: var(--blue-main)">
+            Daftar Akun
+          </h2>
+          <p
+            style="
+              text-align: center;
+              font-size: 14px;
+              color: var(--text-gray);
+              margin-bottom: 25px;
+            "
+          >
+            Silahkan buat akun untuk mulai berbelanja item & jasa.
+          </p>
+          <form id="form-register">
+            <label>Username Baru</label>
+            <input
+              type="text"
+              id="reg-user"
+              class="input-field"
+              placeholder="Pilih username"
+              required
+            />
+
+            <label>Password</label>
+            <input
+              type="password"
+              id="reg-pass"
+              class="input-field"
+              placeholder="Buat password minimal 6 karakter"
+              required
+            />
+
+            <label>Pertanyaan Keamanan</label>
+            <select id="reg-question" class="input-field">
+              <option value="Apa nama hewan peliharaan pertama Anda?">
+                Apa nama hewan peliharaan pertama Anda?
+              </option>
+              <option value="Siapa nama guru SD favorit Anda?">
+                Siapa nama guru SD favorit Anda?
+              </option>
+              <option value="Apa judul film favorit Anda?">
+                Apa judul film favorit Anda?
+              </option>
+            </select>
+
+            <label>Jawaban Keamanan</label>
+            <input
+              type="text"
+              id="reg-answer"
+              class="input-field"
+              placeholder="Jawaban (JANGAN SAMPAI LUPA)"
+              required
+            />
+            <button
+              type="submit"
+              class="btn-pesan"
+              style="
+                width: 100%;
+                justify-content: center;
+                margin-top: 15px;
+                padding: 12px;
+              "
+            >
+              Daftar Sekarang
+            </button>
+          </form>
+          <p style="text-align: center; font-size: 13px; margin-top: 25px">
+            Sudah punya akun?
+            <a
+              href="login.html"
+              style="color: var(--blue-main); font-weight: bold"
+              >Login di sini</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

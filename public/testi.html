@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testimoni - Daudstore</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo-box" onclick="window.location.href='index.html'">
+        <span class="logo-icon">D</span>
+        <strong style="margin-left: 5px">daudstore.com</strong>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Seal BOD</a>
+        <a href="testi.html">Testimoni</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Daftar</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Ulasan Pelanggan</h1>
+      <p>Pendapat jujur dari para petualang Seal Online.</p>
+    </div>
+
+    <div class="container">
+      <div id="testi-form-box" style="display: none" class="card">
+        <div class="card-content">
+          <h3>Tulis Testimoni</h3>
+
+          <input
+            type="text"
+            id="testi-product-name"
+            class="input-field"
+            placeholder="Nama Produk yang dibeli (Contoh: 100M Cegel)"
+            required
+          />
+          <input
+            type="number"
+            id="testi-rating"
+            class="input-field"
+            placeholder="Rating 1-5"
+            min="1"
+            max="5"
+          />
+          <textarea
+            id="testi-comment"
+            class="input-field"
+            placeholder="Ceritakan pengalamanmu..."
+          ></textarea>
+          <button onclick="submitTesti()" class="btn-pesan">
+            Kirim Testimoni
+          </button>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 40px">Testimoni Terbaru</h2>
+      <div id="testi-list" class="grid" style="margin-top: 20px"></div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        loadTestimonials();
+        // Fungsi tambahan untuk cek apakah form testi harus muncul
+        fetch("/api/check-session")
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.loggedIn) {
+              document.getElementById("testi-form-box").style.display = "block";
+              loadProductOptions(); // Isi dropdown produk
+            }
+          });
+      });
+
+      async function loadProductOptions() {
+        const res = await fetch("/api/products");
+        const products = await res.json();
+        const select = document.getElementById("testi-product-id");
+        products.forEach((p) => {
+          select.innerHTML += `<option value="${p.id}">${p.name}</option>`;
+        });
+      }
+    </script>
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4 style="color: white; margin-bottom: 20px">
+            Tentang daudstore.com
+          </h4>
+          <p>
+            Marketplace terpercaya untuk item game online dan laptop bekas
+            berkualitas. Kami menyediakan layanan terpercaya dan produk
+            bergaransi.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4 style="color: white; margin-bottom: 20px">Link Cepat</h4>
+          <ul style="list-style: none; padding: 0">
+            <li>
+              <a href="toko.html" style="color: #94a3b8; text-decoration: none"
+                >Seal BOD</a
+              >
+            </li>
+            <li>
+              <a href="#" style="color: #94a3b8; text-decoration: none"
+                >Toko Laptop</a
+              >
+            </li>
+            <li>
+              <a href="testi.html" style="color: #94a3b8; text-decoration: none"
+                >Testimoni</a
+              >
+            </li>
+            <li>
+              <a href="#" style="color: #94a3b8; text-decoration: none"
+                >Portofolio</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 style="color: white; margin-bottom: 20px">Hubungi Kami</h4>
+          <p>📞 +49 178 167 9424</p>
+          <p>📧 info@daudstore.com</p>
+          <p>📍 Indonesia</p>
+        </div>
+      </div>
+      <div
+        style="
+          text-align: center;
+          margin-top: 50px;
+          padding-top: 20px;
+          border-top: 1px solid #1e293b;
+          font-size: 13px;
+        "
+      >
+        &copy; 2026 daudstore.com. All Rights Reserved.
+      </div>
+    </footer>
+  </body>
+</html>
